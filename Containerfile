@@ -13,10 +13,11 @@ RUN mamba install -y -c conda-forge cmdstan udunits2 gdal r-sf r-terra r-inlabru
 
 RUN R -e "install.packages(c('tidyverse','tidybayes', 'rstan', 'shinystan', 'loo', 'coda', 'fmesher', 'HDInterval', 'testthat', 'MASS', 'palmerpenguins', 'packrat', 'rsconnect'), repos = 'https://cloud.r-project.org/', Ncpus = parallel::detectCores())"
 
-
 RUN R -e "install.packages(c('cmdstanr', 'rstan', 'StanHeaders'), repos = c('https://stan-dev.r-universe.dev', 'https://cloud.r-project.org'), Ncpus = parallel::detectCores())"
 
 RUN R -e "install.packages('INLA',repos = 'https://inla.r-inla-download.org/R/stable', Ncpus = parallel::detectCores())"
+
+RUN R -e 'install.packages("stanli", repos = "https://seantalts.r-universe.dev")'
 
 ENV TZ PST
 
